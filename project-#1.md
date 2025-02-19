@@ -2,8 +2,8 @@
 ## MRI preprocessing
 
 # LC mask creation in MNI space
-python
-`import os
+`python
+import os
 import numpy as np
 import nibabel as nib
 from skimage.filters import threshold_otsu
@@ -60,7 +60,8 @@ print(f"Otsu-binarized image saved to: {otsu_img_path}")
 print("Processing complete.")`
 
 ## Figure of threshold
-pthon `import os
+`python
+import os
 import numpy as np
 import nibabel as nib
 import matplotlib.pyplot as plt
@@ -106,7 +107,8 @@ print(f"Threshold comparison plot saved to: {plot_path}")`
 
 
 ## Adding a 7th tissue class into a TPM
-python `import nibabel as nib
+`python
+import nibabel as nib
 import numpy as np
 from nibabel.processing import resample_from_to
 from nibabel.orientations import aff2axcodes, apply_orientation
@@ -170,8 +172,9 @@ for i in range(6):
 atlas_adjusted_nii = nib.Nifti1Image(atlas_resampled, affine=reference_affine, header=reference_nii.header)
 nib.save(atlas_adjusted_nii, save_template.format(7))`
 
-Yet when two sides handled differently, we want to use this code:
-python `import nibabel as nib
+#Yet when two sides handled differently, we want to use this code:
+`python
+import nibabel as nib
 import numpy as np
 from nibabel.processing import resample_from_to
 from nibabel.orientations import aff2axcodes, apply_orientation
